@@ -1,2 +1,2 @@
 # Data Cart
-A Data Engineering project for collecting, processing, and transforming football data into clean, structured, and analysis-ready datasets.
+An end-to-end Data Engineering project for ingesting, cleaning, and transforming e-commerce data into structured, analysis-ready datasets.
