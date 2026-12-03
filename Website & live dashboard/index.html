@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E-Commerce Data Warehouse | DEPI Team 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#F2F5F9;--card:#fff;--ink:#0B1B26;--mut:#5A6B7B;--line:#E1E8EF;--track:#E9EFF4;--teal:#0E7C86;--mint:#2BB3A0;--amber:#E8A33D;--coral:#E4572E;--navy:#1F3A5F;
+--sh:0 1px 2px rgba(11,27,38,.06),0 10px 28px rgba(11,27,38,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A141B;--card:#13222c;--ink:#EAF1F5;--mut:#9DB0BD;--line:#233644;--track:#1f323f;--sh:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0A141B;--card:#13222c;--ink:#EAF1F5;--mut:#9DB0BD;--line:#233644;--track:#1f323f;--sh:0 1px 2px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0B1B26;z-index:10}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.hero{color:#fff;padding-bottom:64px;margin-bottom:56px;border-radius:0 0 36px 36px;
+background:radial-gradient(800px 380px at 88% -8%,rgba(232,163,61,.28),transparent 62%),radial-gradient(700px 420px at 0% 105%,rgba(43,179,160,.38),transparent 60%),
+linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 44px,#0B1B26}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+header b{font-weight:700;letter-spacing:.02em}
+header b::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--amber);margin-right:10px}
+nav a{margin-left:24px;color:rgba(255,255,255,.72);text-decoration:none;font-size:.95rem}
+nav a:hover,nav a:focus-visible{color:#fff}
+h1{font-size:clamp(2.3rem,6.2vw,4.4rem);line-height:1.04;margin:44px 0 18px;font-weight:700;letter-spacing:-.03em;max-width:16ch}
+.hero .lead{color:rgba(255,255,255,.78);font-size:1.08rem;max-width:58ch;margin:0}
+h2{font-size:1.7rem;margin:0 0 8px;letter-spacing:-.015em}
+h2::before{content:"";display:inline-block;width:10px;height:24px;background:var(--amber);border-radius:3px;margin-right:12px;vertical-align:-3px}
+.lead{color:var(--mut);max-width:60ch;margin:0 0 26px}
+section{margin:0 0 72px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;counter-reset:s}
+.step{counter-increment:s;background:var(--card);border-radius:16px;padding:18px;box-shadow:var(--sh);position:relative}
+.step::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:.9rem;margin-bottom:12px}
+.step:last-child::before{background:var(--teal)}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--teal);font-weight:700;font-size:1.2rem}
+.step h3{margin:0;font-size:1.02rem}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:6px 0 16px}
+.kpi{background:var(--card);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--sh);border-top:4px solid var(--teal)}
+.kpi:nth-child(2){border-top-color:var(--navy)}.kpi:nth-child(3){border-top-color:var(--mint)}
+.kpi:nth-child(4){border-top-color:var(--coral)}.kpi:nth-child(5){border-top-color:var(--amber)}
+.kpi strong{display:block;font-size:1.75rem;line-height:1.2}
+.kpi span{color:var(--mut);font-size:.85rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--card);border-radius:18px;padding:20px 22px;box-shadow:var(--sh);min-height:220px}
+.panel h3{margin:0;font-size:1.08rem}
+.tog{display:inline-flex;background:var(--track);border-radius:999px;padding:3px;margin:10px 0 8px}
+.tog button{border:0;background:transparent;padding:5px 16px;border-radius:999px;font:inherit;font-size:.84rem;cursor:pointer;color:var(--mut)}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;margin:9px 0;font-size:.85rem;border:0;background:none;width:100%;text-align:left;font-family:inherit;color:inherit;padding:0;cursor:pointer}
+.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:16px;background:var(--track);border-radius:8px;overflow:hidden}
+.bar{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--mint));border-radius:8px}
+.row:hover .bar,.row:focus-visible .bar,.row.sel .bar{background:linear-gradient(90deg,var(--amber),#F4C46A)}
+.v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.read{min-height:1.7em;margin-top:8px;font-size:.9rem;color:var(--teal);font-weight:600}
+.empty{color:var(--mut);font-size:.9rem;padding:14px 0}
+.stamp{color:var(--mut);font-size:.85rem;margin-top:16px}
+footer{padding:26px 0;color:var(--mut);font-size:.85rem;border-top:1px solid var(--line)}
+@media(max-width:860px){.flow,.kpis,.grid{grid-template-columns:1fr}.step::after{display:none}nav{display:none}.hero{border-radius:0 0 24px 24px}.row{grid-template-columns:110px 1fr 60px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+<header><b>DEPI Team 3</b><nav><a href="#pipeline">Pipeline</a><a href="#dashboard">Dashboard</a></nav></header>
+<h1>E-commerce data warehouse</h1>
+<p class="lead">From raw files to a clean star schema and a live sales dashboard.</p>
+</div></div>
+
+<div class="wrap">
+<section id="pipeline">
+<h2>How the data moves</h2>
+<p class="lead">The path from source files to the dashboard.</p>
+<div class="flow">
+<div class="step"><h3>CSV sources</h3></div>
+<div class="step"><h3>Staging</h3></div>
+<div class="step"><h3>SSIS ETL</h3></div>
+<div class="step"><h3>Warehouse</h3></div>
+<div class="step"><h3>Live dashboard</h3></div>
+</div>
+</section>
+
+<section id="dashboard">
+<h2>Sales dashboard</h2>
+<p class="lead">Select any bar to read its exact value.</p>
+<div class="kpis">
+<div class="kpi"><strong data-k="sales">–</strong><span>Total sales</span></div>
+<div class="kpi"><strong data-k="customers">–</strong><span>Customers</span></div>
+<div class="kpi"><strong data-k="delivered">–</strong><span>Orders delivered</span></div>
+<div class="kpi"><strong data-k="notDelivered">–</strong><span>Not delivered</span></div>
+<div class="kpi"><strong data-k="products">–</strong><span>Products</span></div>
+</div>
+<div class="grid">
+<div class="panel"><h3>By delivery year</h3>
+<div class="tog" data-for="year"><button aria-pressed="true" data-k="1">Orders</button><button aria-pressed="false" data-k="2">Sales</button></div>
+<div id="year"></div><div class="read" id="r-year"></div></div>
+<div class="panel"><h3>Top 5 products</h3>
+<div class="tog" data-for="ps"><button aria-pressed="true" data-k="1">Sales</button><button aria-pressed="false" data-k="2">Units</button></div>
+<div id="ps"></div><div class="read" id="r-ps"></div></div>
+<div class="panel"><h3>Most ordered products</h3><div id="pq"></div><div class="read" id="r-pq"></div></div>
+<div class="panel"><h3>Top 5 customers</h3><div id="cu"></div><div class="read" id="r-cu"></div></div>
+</div>
+<p class="stamp" id="stamp">Waiting for data.json</p>
+</section>
+<footer>DEPI Data Engineering, Team 3.</footer>
+</div>
+
+<script>
+var D={year:[],ps:[],pq:[],cu:[]};
+var UNIT={year:[0,"orders","in sales"],ps:[0,"in sales","units"],pq:[0,"units"],cu:[0,"paid"]};
+var COL={year:1,ps:1,pq:1,cu:1};
+var fmt=function(n){return Number(n).toLocaleString("en-US")};
+var fmtK=function(n){return n>=1000?(n/1000).toFixed(2).replace(/\.?0+$/,"")+"K":fmt(n)};
+function draw(id){
+  var el=document.getElementById(id),k=COL[id],rows=D[id];
+  el.textContent="";document.getElementById("r-"+id).textContent="";
+  if(!rows.length){var e=document.createElement("div");e.className="empty";e.textContent="No data yet.";el.appendChild(e);return}
+  var max=Math.max.apply(null,rows.map(function(r){return r[k]}))||1;
+  rows.forEach(function(r){
+    var b=document.createElement("button");b.className="row";
+    var nm=document.createElement("span");nm.className="nm";nm.textContent=r[0];nm.title=r[0];
+    var tr=document.createElement("span");tr.className="track";
+    var bar=document.createElement("span");bar.className="bar";bar.style.width=(r[k]/max*100)+"%";tr.appendChild(bar);
+    var v=document.createElement("span");v.className="v";v.textContent=fmt(r[k]);
+    b.append(nm,tr,v);
+    b.onclick=function(){
+      el.querySelectorAll(".row").forEach(function(x){x.classList.remove("sel")});
+      b.classList.add("sel");
+      document.getElementById("r-"+id).textContent=r[0]+": "+fmt(r[k])+" "+UNIT[id][k];
+    };
+    el.appendChild(b);
+  });
+}
+function drawAll(){["year","ps","pq","cu"].forEach(draw)}
+document.querySelectorAll(".tog").forEach(function(t){
+  t.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    t.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    COL[t.dataset.for]=+b.dataset.k;draw(t.dataset.for);
+  });
+});
+function load(){
+  // Reads data.json (written every 15 minutes by update_data.py). The cache-buster forces the newest file.
+  fetch("data.json?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.ok?r.json():Promise.reject()})
+    .then(function(j){
+      var k=j.kpis||{};
+      document.querySelectorAll("[data-k]").forEach(function(e){
+        var v=k[e.dataset.k];
+        if(v!=null)e.textContent=e.dataset.k==="sales"?fmtK(v):fmt(v);
+      });
+      var t=j.tables||{};
+      ["year","ps","pq","cu"].forEach(function(i){if(t[i])D[i]=t[i]});
+      drawAll();
+      document.getElementById("stamp").textContent=j.updated?"Last updated: "+new Date(j.updated).toLocaleString():"";
+    })
+    .catch(function(){drawAll()});
+}
+load();
+setInterval(load,5*60*1000); // the page re-checks for new data every 5 minutes
+</script>
+</body>
+</html>
